@@ -26,6 +26,9 @@ src/
 - `pnpm preview` - Preview production build
 - `pnpm lint` - ESLint check
 
+## Netlify Skills
+Netlify agent skills (config, deploy, frameworks, caching) are vendored in `.agents/skills/` - read them when touching `netlify.toml`, deploys, or caching/headers. Refresh with `npx @netlify/skills@latest check`.
+
 ---
 
 ## State Management

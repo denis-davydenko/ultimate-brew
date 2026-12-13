@@ -1,0 +1,1 @@
+Netlify agent skills — vendored, unmodified, from https://github.com/netlify/context-and-tools (npm `@netlify/skills`), MIT License, Copyright (c) 2025 Netlify — full text in `LICENSE`. Refresh with `npx @netlify/skills@latest check` / `add netlify-config netlify-deploy netlify-frameworks netlify-caching --dest .agents/skills`.
