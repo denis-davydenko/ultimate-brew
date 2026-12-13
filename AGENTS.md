@@ -183,3 +183,17 @@ No test suite - verify manually:
 
 ### Svelte 5 Notes
 Recently migrated from Svelte 4. Uses traditional stores (not runes) for state management.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as markdown files under `.scratch/<feature>/` in this repo — local-markdown tracker, no GitHub. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles, recorded as `Status:` values in issue files. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
