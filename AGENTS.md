@@ -3,7 +3,7 @@
 ## Quick Reference
 - **What**: PWA for timing V60 coffee brewing with step-by-step recipes
 - **Stack**: Svelte 5, Vite 5, Howler.js, Workbox PWA
-- **Node**: 22.x
+- **Node**: >=22.22.1 (engines), package manager: pnpm 12
 - **Version**: 2.0.0
 
 ## Project Structure
@@ -21,10 +21,10 @@ src/
 ```
 
 ## Commands
-- `yarn dev` - Dev server (SW enabled)
-- `yarn build` - Production build
-- `yarn preview` - Preview production build
-- `yarn lint` - ESLint check
+- `pnpm dev` - Dev server (SW enabled)
+- `pnpm build` - Production build
+- `pnpm preview` - Preview production build
+- `pnpm lint` - ESLint check
 
 ---
 
@@ -117,7 +117,7 @@ if (isHowlerPaused) {
 | Navigation | Falls back to `/index.html` |
 
 ### Gotchas
-- **Dev testing**: SW works in dev, but for clean testing use `yarn build && yarn preview` in incognito
+- **Dev testing**: SW works in dev, but for clean testing use `pnpm build && pnpm preview` in incognito
 - **Cache cleanup**: `cleanupOutdatedCaches: true` removes old caches on update
 - **API exclusion**: `/api` routes use network-first (see `navigateFallbackDenylist`)
 
@@ -173,9 +173,9 @@ Water amounts are percentages. When user sets 300ml total water and step has `va
 
 ### Testing Changes
 No test suite - verify manually:
-1. `yarn dev` - check UI interactions
+1. `pnpm dev` - check UI interactions
 2. Run through a full brew cycle
-3. `yarn build && yarn preview` - verify PWA behavior in incognito
+3. `pnpm build && pnpm preview` - verify PWA behavior in incognito
 4. Check DevTools → Application → Service Workers
 
 ### Svelte 5 Notes
