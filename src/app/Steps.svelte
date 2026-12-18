@@ -9,15 +9,14 @@
       progress
         .set(0, { duration: 0 })
         .then(() =>
-          progress.set(100, { duration: $activeStep.duration * ONE_SEC })
+          progress.set(100, { duration: $activeStep.duration * ONE_SEC }),
         );
     } else {
       progress.set(0, { duration: 0 });
     }
   }
 
-  let activeStepStyle = '',
-    activeStepTextStyle = '';
+  let activeStepStyle, activeStepTextStyle;
   $: {
     if ($progress != null) {
       activeStepStyle = `background-image: linear-gradient(90deg, var(--accent) ${$progress}%, transparent ${$progress}%)`;
@@ -34,6 +33,26 @@
     }
   }
 </script>
+
+<ul class="steps">
+  {#each $steps as step, i (i)}
+    {#if step === $activeStep}
+      <li
+        bind:this={activeStepElement}
+        class="step step--active"
+        style={activeStepStyle}
+      >
+        <span class="step__text" style={activeStepTextStyle}>
+          {step.message}
+        </span>
+      </li>
+    {:else}
+      <li class="step">
+        <span class="step__text">{step.message}</span>
+      </li>
+    {/if}
+  {/each}
+</ul>
 
 <style>
   .steps {
@@ -56,11 +75,7 @@
     background: var(--accent);
     color: transparent;
     background-clip: text;
-    background-image: linear-gradient(
-      90deg,
-      var(--main) 0%,
-      var(--accent) 0%
-    );
+    background-image: linear-gradient(90deg, var(--main) 0%, var(--accent) 0%);
   }
 
   .step--active {
@@ -72,23 +87,3 @@
     font-weight: 500;
   }
 </style>
-
-<ul class="steps">
-  {#each $steps as step}
-    {#if step === $activeStep}
-      <li
-        bind:this={activeStepElement}
-        class="step step--active"
-        style={activeStepStyle}
-      >
-        <span class="step__text" style={activeStepTextStyle}>
-          {step.message}
-        </span>
-      </li>
-    {:else}
-      <li class="step">
-        <span class="step__text">{step.message}</span>
-      </li>
-    {/if}
-  {/each}
-</ul>

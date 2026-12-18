@@ -30,12 +30,12 @@
     "howler": "^2.2.4"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.5",
+    "@eslint/js": "10.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "autoprefixer": "^10.7.1",
-    "eslint": "^9.39.5",
-    "eslint-plugin-svelte": "^2.46.1",
-    "globals": "^15.15.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
     "modern-css-reset": "^1.4.0",

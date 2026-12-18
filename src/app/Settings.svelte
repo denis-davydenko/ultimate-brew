@@ -3,6 +3,73 @@
   import { RECIPES } from './recipes';
 </script>
 
+<div class="settings">
+  <div class="settings__row settings-row">
+    <label class="settings-row__label" for="recipe">Recipe</label>
+    <div class="settings-row__inputs">
+      <select class="select settings-row__input" bind:value={$selectedRecipeId}>
+        {#each RECIPES as recipe (recipe.id)}
+          <option value={recipe.id}>{recipe.name}</option>
+        {/each}
+      </select>
+    </div>
+  </div>
+
+  <div class="settings__row settings-row">
+    <label class="settings-row__label" for="coffee">Coffee, g</label>
+    <div class="settings-row__inputs">
+      <input
+        id="coffee"
+        class="input settings-row__input"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        value={$settings.coffee}
+        oninput={(e) => settings.updateCoffee(e.target.value)}
+      />
+      <button
+        class="button button--no-horizontal-padding settings-row__input"
+        onclick={() => settings.updateCoffee(15)}
+      >
+        15
+      </button>
+      <button
+        class="button button--no-horizontal-padding settings-row__input"
+        onclick={() => settings.updateCoffee(30)}
+      >
+        30
+      </button>
+    </div>
+  </div>
+
+  <div class="settings__row settings-row">
+    <label class="settings-row__label" for="water">Water, ml</label>
+    <div class="settings-row__inputs">
+      <input
+        id="water"
+        class="input settings-row__input"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        value={$settings.water}
+        oninput={(e) => settings.updateWater(e.target.value)}
+      />
+      <button
+        class="button settings-row__input button--no-horizontal-padding"
+        onclick={() => settings.updateWater(250)}
+      >
+        250
+      </button>
+      <button
+        class="button settings-row__input button--no-horizontal-padding"
+        onclick={() => settings.updateWater(500)}
+      >
+        500
+      </button>
+    </div>
+  </div>
+</div>
+
 <style>
   .settings {
     display: flex;
@@ -44,70 +111,3 @@
     margin-left: 0.8rem;
   }
 </style>
-
-<div class="settings">
-  <div class="settings__row settings-row">
-    <label class="settings-row__label" for="recipe">Recipe</label>
-    <div class="settings-row__inputs">
-      <select class="select settings-row__input" bind:value={$selectedRecipeId}>
-        {#each RECIPES as recipe}
-          <option value={recipe.id}>{recipe.name}</option>
-        {/each}
-      </select>
-    </div>
-  </div>
-
-  <div class="settings__row settings-row">
-    <label class="settings-row__label" for="coffee">Coffee, g</label>
-    <div class="settings-row__inputs">
-      <input
-        id="coffee"
-        class="input settings-row__input"
-        type="text"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        value={$settings.coffee}
-        oninput={e => settings.updateCoffee(e.target.value)}
-      />
-      <button
-        class="button button--no-horizontal-padding settings-row__input"
-        onclick={() => settings.updateCoffee(15)}
-      >
-        15
-      </button>
-      <button
-        class="button button--no-horizontal-padding settings-row__input"
-        onclick={() => settings.updateCoffee(30)}
-      >
-        30
-      </button>
-    </div>
-  </div>
-
-  <div class="settings__row settings-row">
-    <label class="settings-row__label" for="water">Water, ml</label>
-    <div class="settings-row__inputs">
-      <input
-        id="water"
-        class="input settings-row__input"
-        type="text"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        value={$settings.water}
-        oninput={e => settings.updateWater(e.target.value)}
-      />
-      <button
-        class="button settings-row__input button--no-horizontal-padding"
-        onclick={() => settings.updateWater(250)}
-      >
-        250
-      </button>
-      <button
-        class="button settings-row__input button--no-horizontal-padding"
-        onclick={() => settings.updateWater(500)}
-      >
-        500
-      </button>
-    </div>
-  </div>
-</div>
