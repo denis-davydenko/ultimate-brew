@@ -10,6 +10,9 @@
 # dependencies
 /node_modules
 
+# husky 9 generated internals
+.husky/_/
+
 # IDEs and editors
 /.idea
 .project
