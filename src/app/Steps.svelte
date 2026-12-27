@@ -1,30 +1,5 @@
 <script>
-  import { tweened } from 'svelte/motion';
-  import { activeStep, steps } from './store';
-  import { ONE_SEC } from './consts';
-
-  let progress = tweened(0, { duration: 0 });
-  $: {
-    if ($activeStep != null) {
-      progress
-        .set(0, { duration: 0 })
-        .then(() =>
-          progress.set(100, { duration: $activeStep.duration * ONE_SEC }),
-        );
-    } else {
-      progress.set(0, { duration: 0 });
-    }
-  }
-
-  let activeStepStyle, activeStepTextStyle;
-  $: {
-    if ($progress != null) {
-      activeStepStyle = `background-image: linear-gradient(90deg, var(--accent) ${$progress}%, transparent ${$progress}%)`;
-      activeStepTextStyle = `background-image: linear-gradient(90deg, var(--main) ${$progress}%, var(--accent) ${$progress}%)`;
-    } else {
-      activeStepStyle = activeStepTextStyle = '';
-    }
-  }
+  import { activeStep, brewingState, steps } from './store';
 
   let activeStepElement;
   $: {
@@ -40,9 +15,10 @@
       <li
         bind:this={activeStepElement}
         class="step step--active"
-        style={activeStepStyle}
+        style:--step-progress={Math.max(0, $brewingState.elapsedTimeForStep) /
+          step.duration}
       >
-        <span class="step__text" style={activeStepTextStyle}>
+        <span class="step__text">
           {step.message}
         </span>
       </li>
@@ -64,7 +40,6 @@
   .step {
     background: transparent;
     border: 1px solid transparent;
-    background-image: linear-gradient(90deg, var(--accent) 0%, transparent 0%);
   }
 
   .step__text {
@@ -75,15 +50,28 @@
     background: var(--accent);
     color: transparent;
     background-clip: text;
-    background-image: linear-gradient(90deg, var(--main) 0%, var(--accent) 0%);
   }
 
   .step--active {
+    /* Blend across one CSS pixel, entirely outside the bar at 0% and 100%. */
+    --fill-start: calc((100% + 1px) * var(--step-progress) - 1px);
+    --fill-end: calc(var(--fill-start) + 1px);
+
     border: 1px solid var(--accent);
     border-radius: var(--border-radius);
+    background-image: linear-gradient(
+      90deg,
+      var(--accent) var(--fill-start),
+      transparent var(--fill-end)
+    );
   }
 
   .step--active .step__text {
     font-weight: 500;
+    background-image: linear-gradient(
+      90deg,
+      var(--main) var(--fill-start),
+      var(--accent) var(--fill-end)
+    );
   }
 </style>
