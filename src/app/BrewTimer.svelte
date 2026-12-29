@@ -1,7 +1,32 @@
 <script>
   import { activeStep, brewingState } from './store';
   import { formatTime, formatAmount } from './utils';
+
+  // formatTime rounds seconds at half-second boundaries and rolls minutes at 60.
+  $: halfSeconds = Math.floor($brewingState.elapsedTime * 2);
+  $: amount = $brewingState.amount;
 </script>
+
+{#if $activeStep != null}
+  <div class="timer">
+    <div class="timer__info timer__info--now timer-info">
+      <legend class="timer-info__legend">now</legend>
+      <h2 class="timer-info__amount">{formatAmount(amount)}</h2>
+      <h3 class="timer-info__time">{formatTime(halfSeconds / 2)}</h3>
+    </div>
+    <div class="timer__info timer-info">
+      <legend class="timer-info__legend">step</legend>
+      <h2 class="timer-info__amount">
+        {formatAmount($activeStep.amountAfter)}
+      </h2>
+      <h3 class="timer-info__time">{formatTime($activeStep.durationAfter)}</h3>
+    </div>
+    <div class="timer__legend-container">
+      <legend class="timer__legend">g</legend>
+      <legend class="timer__legend timer__legend--min">min</legend>
+    </div>
+  </div>
+{/if}
 
 <style>
   .timer {
@@ -63,24 +88,3 @@
     font-size: 2.6rem;
   }
 </style>
-
-{#if $activeStep != null}
-  <div class="timer">
-    <div class="timer__info timer__info--now timer-info">
-      <legend class="timer-info__legend">now</legend>
-      <h2 class="timer-info__amount">{formatAmount($brewingState.amount)}</h2>
-      <h3 class="timer-info__time">{formatTime($brewingState.elapsedTime)}</h3>
-    </div>
-    <div class="timer__info timer-info">
-      <legend class="timer-info__legend">step</legend>
-      <h2 class="timer-info__amount">
-        {formatAmount($activeStep.amountAfter)}
-      </h2>
-      <h3 class="timer-info__time">{formatTime($activeStep.durationAfter)}</h3>
-    </div>
-    <div class="timer__legend-container">
-      <legend class="timer__legend">g</legend>
-      <legend class="timer__legend timer__legend--min">min</legend>
-    </div>
-  </div>
-{/if}
