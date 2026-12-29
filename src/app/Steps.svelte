@@ -53,16 +53,14 @@
   }
 
   .step--active {
-    /* Blend across one CSS pixel, entirely outside the bar at 0% and 100%. */
-    --fill-start: calc((100% + 1px) * var(--step-progress) - 1px);
-    --fill-end: calc(var(--fill-start) + 1px);
+    --fill-edge: calc(100% * var(--step-progress));
 
     border: 1px solid var(--accent);
     border-radius: var(--border-radius);
     background-image: linear-gradient(
       90deg,
-      var(--accent) var(--fill-start),
-      transparent var(--fill-end)
+      var(--accent) var(--fill-edge),
+      transparent var(--fill-edge)
     );
   }
 
@@ -70,8 +68,8 @@
     font-weight: 500;
     background-image: linear-gradient(
       90deg,
-      var(--main) var(--fill-start),
-      var(--accent) var(--fill-end)
+      var(--main) var(--fill-edge),
+      var(--accent) var(--fill-edge)
     );
   }
 </style>
