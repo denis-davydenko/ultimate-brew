@@ -175,7 +175,16 @@ Water amounts are percentages. When user sets 300ml total water and step has `va
 4. Add steps - ensure `valuePercentOnStep` values sum to 100
 
 ### Testing Changes
-No test suite - verify manually:
+For routine checks, reuse one production preview across both recipes. On a host with limited agent slots, run these checks in the current thread.
+
+```sh
+pnpm build && pnpm preview --host 127.0.0.1 --port 4173 --strictPort
+# In another terminal, with uv installed
+uv run --with playwright==1.66.1 playwright install chromium --only-shell  # once
+uv run scripts/check-brew.py 4173
+```
+
+The smoke check jumps between step boundaries and verifies cancel, restart and completion. Update its expected durations when recipes change. For animation, sound, wake lock or PWA changes, also verify in real time:
 1. `pnpm dev` - check UI interactions
 2. Run through a full brew cycle
 3. `pnpm build && pnpm preview` - verify PWA behavior in incognito
