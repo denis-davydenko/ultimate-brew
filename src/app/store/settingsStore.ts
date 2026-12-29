@@ -1,53 +1,31 @@
 import { writable } from 'svelte/store';
-import {
-  type Quantity,
-  RATIO,
-  DEFAULT_SETTINGS,
-  SETTINGS_KEY,
-} from '../consts';
+import { RATIO, DEFAULT_SETTINGS, SETTINGS_KEY } from '../consts';
 import { selectedRecipe } from './recipeStore';
-import { getFromStorage, saveToStorage } from '../utils';
+import { readSettings, saveToStorage } from '../utils';
 
 function createSettings() {
-  const defaultSettings = getFromStorage(SETTINGS_KEY) || DEFAULT_SETTINGS;
-  const { subscribe, update } = writable(defaultSettings);
-
+  const initial = readSettings() ?? DEFAULT_SETTINGS;
+  const { subscribe, set, update } = writable(initial);
   let ratio = RATIO;
-  let currentCoffee = defaultSettings.coffee;
 
-  function updateCoffee(coffee: Quantity) {
-    const water = coffee && +coffee >= 0 ? (+coffee / ratio).toFixed(1) : 0;
-    currentCoffee = coffee;
-
-    update(() => ({
-      water,
-      coffee,
-    }));
-  }
-
-  function updateWater(water: Quantity) {
-    const coffee = water && +water >= 0 ? (+water * ratio).toFixed(1) : 0;
-    currentCoffee = coffee;
-
-    update(() => ({
-      water,
-      coffee,
-    }));
+  function fromCoffee(coffee: number) {
+    return { coffee, water: Number((coffee / ratio).toFixed(1)) };
   }
 
   selectedRecipe.subscribe((recipe) => {
-    if (!recipe) {
-      return;
-    }
-
+    if (!recipe) return;
     ratio = recipe.ratio;
-    updateCoffee(currentCoffee);
+    update(({ coffee }) => fromCoffee(coffee));
   });
 
   return {
     subscribe,
-    updateCoffee,
-    updateWater,
+    updateCoffee(coffee: number) {
+      set(fromCoffee(coffee));
+    },
+    updateWater(water: number) {
+      set({ water, coffee: Number((water * ratio).toFixed(1)) });
+    },
   };
 }
 

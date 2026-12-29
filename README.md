@@ -23,7 +23,7 @@ pnpm build    # production build to dist/
 pnpm preview  # preview the production build
 pnpm lint     # ESLint
 pnpm check    # strict TypeScript and Svelte diagnostics
-pnpm test     # Wake Lock tests
+pnpm test     # Timer, settings and Wake Lock tests
 ```
 
 Live: https://ultimate-brew.netlify.app

@@ -21,7 +21,7 @@ export const steps = derived(
     return $selectedRecipe.steps.reduce<BrewStep[]>((acc, step, index) => {
       const prevStep =
         index > 0 ? acc[index - 1] : { amountAfter: 0, durationAfter: 0 };
-      const amount = (step.valuePercentOnStep / 100) * Number($settings.water);
+      const amount = (step.valuePercentOnStep / 100) * $settings.water;
 
       acc.push({
         ...step,

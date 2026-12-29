@@ -1,7 +1,6 @@
-export type Quantity = string | number;
 export interface Settings {
-  water: Quantity;
-  coffee: Quantity;
+  water: number;
+  coffee: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = { coffee: 18, water: 305 };

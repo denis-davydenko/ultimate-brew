@@ -26,7 +26,7 @@ src/
 - `pnpm preview` - Preview production build
 - `pnpm lint` - ESLint check
 - `pnpm check` - Strict TypeScript and Svelte diagnostics
-- `pnpm test` - Wake Lock tests
+- `pnpm test` - Timer, settings and Wake Lock tests
 
 ## Netlify Skills
 Netlify agent skills (config, deploy, frameworks, caching) are vendored in `.agents/skills/` - read them when touching `netlify.toml`, deploys, or caching/headers. Refresh with `npx @netlify/skills@latest check`.
@@ -160,7 +160,7 @@ Water amounts are percentages. When user sets 300ml total water and step has `va
 ## Development Workflow
 
 ### Code Quality
-- **Lint**: ESLint 9 + eslint-plugin-svelte
+- **Lint**: ESLint 10 + eslint-plugin-svelte
 - **Format**: Prettier with svelte plugin
 - **Hooks**: Husky + lint-staged runs on commit
 
