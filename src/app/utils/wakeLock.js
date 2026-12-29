@@ -1,18 +1,35 @@
-let wakeLock = null;
+let current = null;
 
 export async function requestWakeLock() {
+  if (!('wakeLock' in navigator) || (current && !current.lock?.released)) {
+    return;
+  }
+
+  const request = { lock: null };
+  current = request;
+
   try {
-    if ('wakeLock' in navigator) {
-      wakeLock = await navigator.wakeLock.request('screen');
+    const lock = await navigator.wakeLock.request('screen');
+    // The brew may have ended or restarted while the request was pending.
+    if (current !== request) {
+      await lock.release();
+      return;
     }
-  } catch (err) {
-    console.error('Wake lock failed:', err);
+    request.lock = lock;
+  } catch (error) {
+    if (current === request) current = null;
+    console.error('Wake lock failed:', error);
   }
 }
 
 export async function releaseWakeLock() {
-  if (wakeLock) {
-    await wakeLock.release();
-    wakeLock = null;
+  const lock = current?.lock;
+  current = null;
+  if (lock) {
+    try {
+      await lock.release();
+    } catch (error) {
+      console.error('Wake lock release failed:', error);
+    }
   }
 }
