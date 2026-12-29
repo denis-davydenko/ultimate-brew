@@ -9,35 +9,54 @@
   import { requestWakeLock, releaseWakeLock } from './utils';
 
   onMount(() => {
-    const unsubscribe = appState.subscribe(async state => {
-      try {
-        if (state === AppState.brewing) {
-          await requestWakeLock();
-        } else if (state === AppState.idle) {
-          await releaseWakeLock();
-        }
-      } catch (error) {
-        console.error('Wake lock operation failed:', error);
-      }
-    });
-
-    const handleVisibilityChange = async () => {
+    function syncWakeLock(state) {
       if (
-        document.visibilityState === 'visible' &&
-        $appState === AppState.brewing
+        state === AppState.brewing &&
+        document.visibilityState === 'visible'
       ) {
-        await requestWakeLock();
+        requestWakeLock();
+      } else {
+        releaseWakeLock();
       }
-    };
+    }
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+    const onVisibilityChange = () => syncWakeLock($appState);
+    const unsubscribe = appState.subscribe(syncWakeLock);
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
       unsubscribe();
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      releaseWakeLock();
     };
   });
 </script>
+
+<div class="app">
+  <header class="app__header">
+    <h1>Ultimate Brew</h1>
+  </header>
+  <div class="app__main">
+    {#if $appState === AppState.idle}
+      <div in:fade={{ duration: 400 }} out:fade={{ duration: 300 }}>
+        <Settings />
+      </div>
+    {/if}
+    {#if $appState === AppState.brewing}
+      <div in:fade={{ duration: 400 }} out:fade={{ duration: 300 }}>
+        <BrewTimer />
+      </div>
+    {/if}
+  </div>
+
+  <div class="app__steps">
+    <Steps />
+  </div>
+
+  <div class="app__actions">
+    <Actions />
+  </div>
+</div>
 
 <style>
   .app {
@@ -112,29 +131,3 @@
     }
   }
 </style>
-
-<div class="app">
-  <header class="app__header">
-    <h1>Ultimate Brew</h1>
-  </header>
-  <div class="app__main">
-    {#if $appState === AppState.idle}
-      <div in:fade={{ duration: 400 }} out:fade={{ duration: 300 }}>
-        <Settings />
-      </div>
-    {/if}
-    {#if $appState === AppState.brewing}
-      <div in:fade={{ duration: 400 }} out:fade={{ duration: 300 }}>
-        <BrewTimer />
-      </div>
-    {/if}
-  </div>
-
-  <div class="app__steps">
-    <Steps />
-  </div>
-
-  <div class="app__actions">
-    <Actions />
-  </div>
-</div>
