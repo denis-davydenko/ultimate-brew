@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { settings, selectedRecipeId } from './store';
   import { RECIPES } from './recipes';
 </script>
@@ -25,7 +25,7 @@
         inputmode="numeric"
         pattern="[0-9]*"
         value={$settings.coffee}
-        oninput={(e) => settings.updateCoffee(e.target.value)}
+        oninput={(e) => settings.updateCoffee(e.currentTarget.value)}
       />
       <button
         class="button button--no-horizontal-padding settings-row__input"
@@ -52,7 +52,7 @@
         inputmode="numeric"
         pattern="[0-9]*"
         value={$settings.water}
-        oninput={(e) => settings.updateWater(e.target.value)}
+        oninput={(e) => settings.updateWater(e.currentTarget.value)}
       />
       <button
         class="button settings-row__input button--no-horizontal-padding"

@@ -1,14 +1,14 @@
 import { Howl, Howler } from 'howler';
 
-let sound = null;
+let sound: Howl | null = null;
 
 function initSound() {
   const howl = new Howl({
     src: ['bing.webm', 'bing.mp3'],
-    html5: false
+    html5: false,
   });
 
-  return new Promise((resolve, reject) => {
+  return new Promise<Howl>((resolve, reject) => {
     howl.once('load', () => {
       resolve(howl);
     });
@@ -19,7 +19,7 @@ function initSound() {
   });
 }
 
-function play() {
+function play(sound: Howl) {
   if (sound.playing()) {
     sound.stop();
   }
@@ -45,12 +45,9 @@ export async function playSound() {
     (Howler.ctx.state === 'suspended' || Howler.ctx.state === 'interrupted');
 
   if (isHowlerPaused) {
-    Howler.ctx.resume().then(() => {
-      play();
-    });
-  } else {
-    play();
+    await Howler.ctx.resume();
   }
+  play(sound);
 }
 
 document.addEventListener('visibilitychange', () => {

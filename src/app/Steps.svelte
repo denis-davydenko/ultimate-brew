@@ -1,7 +1,7 @@
-<script>
+<script lang="ts">
   import { activeStep, brewingState, steps } from './store';
 
-  let activeStepElement;
+  let activeStepElement: HTMLLIElement | undefined;
   $: {
     if (activeStepElement) {
       activeStepElement.scrollIntoView({ behavior: 'smooth' });

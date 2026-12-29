@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { onMount } from 'svelte';
   import { fade } from 'svelte/transition';
   import Settings from './Settings.svelte';
@@ -9,7 +9,7 @@
   import { requestWakeLock, releaseWakeLock } from './utils';
 
   onMount(() => {
-    function syncWakeLock(state) {
+    function syncWakeLock(state: AppState) {
       if (
         state === AppState.brewing &&
         document.visibilityState === 'visible'

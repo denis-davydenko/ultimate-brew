@@ -2,8 +2,8 @@ import './css/styles.css';
 import { mount } from 'svelte';
 import App from './app/App.svelte';
 
-function setViewportProperty(doc) {
-  let prevClientHeight;
+function setViewportProperty(doc: HTMLElement) {
+  let prevClientHeight: number;
   function handleResize() {
     const clientHeight = doc.clientHeight;
     if (clientHeight === prevClientHeight) return;
@@ -18,7 +18,7 @@ function setViewportProperty(doc) {
 
 window.addEventListener(
   'resize',
-  setViewportProperty(document.documentElement)
+  setViewportProperty(document.documentElement),
 );
 
 mount(App, { target: document.body });

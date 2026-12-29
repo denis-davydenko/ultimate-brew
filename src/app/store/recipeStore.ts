@@ -7,10 +7,10 @@ const recipeId = getFromStorage(RECIPE_KEY) || RECIPES[0].id;
 
 const selectedRecipeId = writable(recipeId);
 
-selectedRecipeId.subscribe(selected => saveToStorage(RECIPE_KEY, selected));
+selectedRecipeId.subscribe((selected) => saveToStorage(RECIPE_KEY, selected));
 
 const selectedRecipe = derived([selectedRecipeId], ([$selectedRecipeId]) => {
-  return RECIPES.find(r => r.id === $selectedRecipeId) || null;
+  return RECIPES.find((r) => r.id === $selectedRecipeId) || null;
 });
 
 export { selectedRecipeId, selectedRecipe };

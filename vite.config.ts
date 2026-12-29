@@ -13,7 +13,7 @@ export default defineConfig({
       injectRegister: 'inline',
       strategies: 'injectManifest',
       srcDir: 'src',
-      filename: 'sw.js',
+      filename: 'sw.ts',
       includeManifestIcons: false,
       devOptions: {
         enabled: true,
