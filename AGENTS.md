@@ -108,21 +108,15 @@ if (isHowlerPaused) {
 ## PWA / Service Worker
 
 ### Configuration (`vite.config.js`)
-- **Strategy**: `injectManifest` (custom SW at `src/sw.js`)
-- **Register**: `autoUpdate` with script injection
-- **Dev mode**: SW enabled (`devOptions.enabled: true`)
+- **Strategy**: `injectManifest` builds the custom worker at `src/sw.js`.
+- **Production**: `injectRegister: 'inline'` puts registration in the HTML. The worker takes control on activation without reloading open pages.
+- **Dev mode**: `devOptions.enabled: true` registers a module worker (`devOptions.type: 'module'`).
 
-### Caching Strategy
-| Resource | Handler |
-|----------|---------|
-| Static assets (html, js, css, images, audio) | Precache |
-| Google Fonts | CacheFirst (1 year) |
-| Navigation | Falls back to `/index.html` |
-
-### Gotchas
-- **Dev testing**: SW works in dev, but for clean testing use `pnpm build && pnpm preview` in incognito
-- **Cache cleanup**: `cleanupOutdatedCaches: true` removes old caches on update
-- **API exclusion**: `/api` routes use network-first (see `navigateFallbackDenylist`)
+### Precaching
+- The production precache contains `index.html`, the web manifest, hashed JS, CSS and local IBM Plex WOFF2 fonts, the shipped PNG icons, and both audio files.
+- Workbox's precache route resolves `/` to the cached `index.html` through its directory-index matching.
+- The worker calls `cleanupOutdatedCaches()` to remove obsolete Workbox precaches. User settings stay in localStorage.
+- Test production precaching with `pnpm build && pnpm preview` in a clean browser profile.
 
 ### Wake Lock (`src/app/utils/wakeLock.js`)
 Separate from SW - prevents screen from sleeping during active brew:
