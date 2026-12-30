@@ -13,7 +13,10 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.worker.json",
     "test": "vitest run",
-    "lint": "eslint src tests vite.config.ts --cache --cache-strategy content --cache-location node_modules/.cache/ultimate-brew/",
+    "test:e2e": "playwright test",
+    "lint": "eslint src tests e2e playwright.config.ts vite.config.ts --cache --cache-strategy content --cache-location node_modules/.cache/ultimate-brew/",
+    "format:check": "prettier --check \"*.{js,ts,svelte}\" \"{src,tests,e2e}/**/*.{js,ts,svelte}\"",
+    "verify": "pnpm lint && pnpm format:check && pnpm check && pnpm test",
     "prepare": "husky"
   },
   "author": "Denis Davydenko",
@@ -33,6 +36,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/howler": "^2.2.13",
     "@types/node": "^22.20.8",

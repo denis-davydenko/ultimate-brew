@@ -1,5 +1,5 @@
 export default {
   singleQuote: true,
   tabWidth: 2,
-  plugins: ['prettier-plugin-svelte']
+  plugins: ['prettier-plugin-svelte'],
 };
