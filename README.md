@@ -24,7 +24,11 @@ pnpm preview  # preview the production build
 pnpm lint     # ESLint
 pnpm check    # strict TypeScript and Svelte diagnostics
 pnpm test     # Timer, settings and Wake Lock tests
+pnpm verify   # lint, Prettier, types and unit tests
+pnpm test:e2e # production build + preview + Chromium smoke test
 ```
+
+Run `pnpm exec playwright install --with-deps chromium` once before `pnpm test:e2e` if Chromium or its system dependencies are missing.
 
 Live: https://ultimate-brew.netlify.app
 

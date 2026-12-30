@@ -4,5 +4,10 @@ import postcssMediaMinMax from 'postcss-media-minmax';
 import postcssViewportHeightCorrection from 'postcss-viewport-height-correction';
 
 export default {
-  plugins: [postcssNested, postcssMediaMinMax, postcssViewportHeightCorrection, autoprefixer]
+  plugins: [
+    postcssNested,
+    postcssMediaMinMax,
+    postcssViewportHeightCorrection,
+    autoprefixer,
+  ],
 };

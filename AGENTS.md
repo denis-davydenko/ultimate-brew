@@ -25,8 +25,11 @@ src/
 - `pnpm build` - Production build
 - `pnpm preview` - Preview production build
 - `pnpm lint` - ESLint check
+- `pnpm format:check` - Prettier check
 - `pnpm check` - Strict TypeScript and Svelte diagnostics
 - `pnpm test` - Timer, settings and Wake Lock tests
+- `pnpm verify` - lint, format check, types and unit tests
+- `pnpm test:e2e` - Production build + preview + Chromium e2e smoke test
 
 ## Netlify Skills
 Netlify agent skills (config, deploy, frameworks, caching) are vendored in `.agents/skills/` - read them when touching `netlify.toml`, deploys, or caching/headers. Refresh with `npx @netlify/skills@latest check`.
@@ -162,7 +165,8 @@ Water amounts are percentages. When user sets 300ml total water and step has `va
 ### Code Quality
 - **Lint**: ESLint 10 + eslint-plugin-svelte
 - **Format**: Prettier with svelte plugin
-- **Hooks**: Husky + lint-staged runs on commit
+- **Hooks**: Husky pre-commit runs lint-staged; pre-push runs `pnpm verify`
+- **CI**: GitHub Actions runs `pnpm verify` and `pnpm test:e2e` on PRs and pushes to master
 
 ### Adding a Recipe
 1. Open `src/app/recipes.ts`
@@ -171,16 +175,9 @@ Water amounts are percentages. When user sets 300ml total water and step has `va
 4. Add steps - ensure `valuePercentOnStep` values sum to 100
 
 ### Testing Changes
-For routine checks, reuse one production preview across both recipes. On a host with limited agent slots, run these checks in the current thread.
+Run `pnpm verify` for lint, formatting, types and unit tests. Run `pnpm test:e2e` to build, preview and exercise both recipes with a virtual browser clock; Playwright stops the preview automatically. If Chromium or its system dependencies are missing, run `pnpm exec playwright install --with-deps chromium` once.
 
-```sh
-pnpm build && pnpm preview --host 127.0.0.1 --port 4173 --strictPort
-# In another terminal, with uv installed
-uv run --with playwright==1.66.1 playwright install chromium --only-shell  # once
-uv run scripts/check-brew.py 4173
-```
-
-The smoke check jumps between step boundaries and verifies cancel, restart and completion. Update its expected durations when recipes change. For animation, sound, wake lock or PWA changes, also verify in real time:
+The e2e smoke jumps between step boundaries and verifies cancel, restart and completion. Update its expected durations in `e2e/brew.e2e.ts` when recipes change. For animation, sound, wake lock or PWA changes, also verify in real time:
 1. `pnpm dev` - check UI interactions
 2. Run through a full brew cycle
 3. `pnpm build && pnpm preview` - verify PWA behavior in incognito
