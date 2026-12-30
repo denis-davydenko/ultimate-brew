@@ -2,7 +2,7 @@
 
 ## Quick Reference
 - **What**: PWA for timing V60 coffee brewing with step-by-step recipes
-- **Stack**: Svelte 5, Vite 5, Howler.js, Workbox PWA
+- **Stack**: TypeScript, Svelte 5, Vite 8, Howler.js, Workbox PWA
 - **Node**: >=22.22.1 (engines), package manager: pnpm 12
 - **Version**: 2.0.0
 
@@ -11,12 +11,12 @@
 src/
 ├── app/
 │   ├── App.svelte         # Root component
-│   ├── recipes.js         # Recipe definitions
-│   ├── consts.js          # Constants (keys, defaults, placeholders)
+│   ├── recipes.ts         # Recipe definitions
+│   ├── consts.ts          # Constants (keys, defaults, placeholders)
 │   ├── store/             # Svelte stores (state management)
 │   └── utils/             # Helpers (audio, timer, storage, wakeLock)
 ├── css/                   # PostCSS styles
-├── sw.js                  # Service worker source
+├── sw.ts                  # Service worker source
 └── assets/                # Icons, fonts
 ```
 
@@ -25,6 +25,8 @@ src/
 - `pnpm build` - Production build
 - `pnpm preview` - Preview production build
 - `pnpm lint` - ESLint check
+- `pnpm check` - Strict TypeScript and Svelte diagnostics
+- `pnpm test` - Timer, settings and Wake Lock tests
 
 ## Netlify Skills
 Netlify agent skills (config, deploy, frameworks, caching) are vendored in `.agents/skills/` - read them when touching `netlify.toml`, deploys, or caching/headers. Refresh with `npx @netlify/skills@latest check`.
@@ -67,7 +69,7 @@ Netlify agent skills (config, deploy, frameworks, caching) are vendored in `.age
 Steps are **computed** from `selectedRecipe` + `settings`. Each step's `valuePercentOnStep` is multiplied by total water to get actual amounts. Never mutate steps directly - update recipe or settings instead.
 
 ```js
-// stepsStore.js - water amount calculation
+// stepsStore.ts - water amount calculation
 const amount = (step.valuePercentOnStep / 100) * $settings.water;
 ```
 
@@ -84,7 +86,7 @@ Browser audio APIs are inconsistent across devices. Howler handles:
 - Audio context suspension/resumption
 - Format fallbacks (webm → mp3)
 
-### Audio Flow (`src/app/utils/audio.js`)
+### Audio Flow (`src/app/utils/audio.ts`)
 1. **Lazy init**: Sound not loaded until first `playSound()` call
 2. **Context check**: Before playing, checks if `Howler.ctx` is suspended/interrupted
 3. **Resume if needed**: Calls `Howler.ctx.resume()` then plays
@@ -107,8 +109,8 @@ if (isHowlerPaused) {
 
 ## PWA / Service Worker
 
-### Configuration (`vite.config.js`)
-- **Strategy**: `injectManifest` builds the custom worker at `src/sw.js`.
+### Configuration (`vite.config.ts`)
+- **Strategy**: `injectManifest` builds the custom worker at `src/sw.ts`.
 - **Production**: `injectRegister: 'inline'` puts registration in the HTML. The worker takes control on activation without reloading open pages.
 - **Dev mode**: `devOptions.enabled: true` registers a module worker (`devOptions.type: 'module'`).
 
@@ -118,7 +120,7 @@ if (isHowlerPaused) {
 - The worker calls `cleanupOutdatedCaches()` to remove obsolete Workbox precaches. User settings stay in localStorage.
 - Test production precaching with `pnpm build && pnpm preview` in a clean browser profile.
 
-### Wake Lock (`src/app/utils/wakeLock.js`)
+### Wake Lock (`src/app/utils/wakeLock.ts`)
 Separate from SW - prevents screen from sleeping during active brew:
 ```js
 wakeLock = await navigator.wakeLock.request('screen');
@@ -129,7 +131,7 @@ Request on brew start, release on brew end/stop.
 
 ## Coffee Brewing Domain
 
-### Recipe Structure (`src/app/recipes.js`)
+### Recipe Structure (`src/app/recipes.ts`)
 ```js
 {
   id: 1,
@@ -158,12 +160,12 @@ Water amounts are percentages. When user sets 300ml total water and step has `va
 ## Development Workflow
 
 ### Code Quality
-- **Lint**: ESLint 9 + eslint-plugin-svelte
+- **Lint**: ESLint 10 + eslint-plugin-svelte
 - **Format**: Prettier with svelte plugin
 - **Hooks**: Husky + lint-staged runs on commit
 
 ### Adding a Recipe
-1. Open `src/app/recipes.js`
+1. Open `src/app/recipes.ts`
 2. Add new object to `RECIPES` array with unique `id`
 3. Define `ratio` as `1 / X` (e.g., `1 / 15` for 1:15)
 4. Add steps - ensure `valuePercentOnStep` values sum to 100

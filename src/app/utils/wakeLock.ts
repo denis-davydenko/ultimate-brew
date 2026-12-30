@@ -1,11 +1,13 @@
-let current = null;
+type WakeRequest = { lock: WakeLockSentinel | null };
+
+let current: WakeRequest | null = null;
 
 export async function requestWakeLock() {
   if (!('wakeLock' in navigator) || (current && !current.lock?.released)) {
     return;
   }
 
-  const request = { lock: null };
+  const request: WakeRequest = { lock: null };
   current = request;
 
   try {

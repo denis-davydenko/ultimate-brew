@@ -10,7 +10,7 @@ A V60 pour-over brewing assistant PWA: step-by-step recipes with timed pours and
 
 ## Stack
 
-Svelte 5 · Vite 5 · vite-plugin-pwa (Workbox) · Howler.js
+TypeScript · Svelte 5 · Vite 8 · vite-plugin-pwa (Workbox) · Howler.js
 
 ## Development
 
@@ -22,6 +22,8 @@ pnpm dev      # dev server (service worker enabled)
 pnpm build    # production build to dist/
 pnpm preview  # preview the production build
 pnpm lint     # ESLint
+pnpm check    # strict TypeScript and Svelte diagnostics
+pnpm test     # Timer, settings and Wake Lock tests
 ```
 
 Live: https://ultimate-brew.netlify.app

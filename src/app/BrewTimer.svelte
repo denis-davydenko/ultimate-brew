@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { activeStep, brewingState } from './store';
   import { formatTime, formatAmount } from './utils';
 

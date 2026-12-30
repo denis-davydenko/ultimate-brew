@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { appState, AppState } from './store';
 </script>
 

@@ -3,12 +3,12 @@ import { settings } from './settingsStore';
 import { selectedRecipe } from './recipeStore';
 import { AMOUNT_PLACEHOLDER } from '../consts';
 import { playSound } from '../utils';
+import type { RecipeStep } from '../recipes';
 
-function formatMessage(step, settings) {
-  return step.message.replace(
-    AMOUNT_PLACEHOLDER,
-    ((step.valuePercentOnStep / 100) * settings.water).toFixed(1)
-  );
+export interface BrewStep extends RecipeStep {
+  amount: number;
+  durationAfter: number;
+  amountAfter: number;
 }
 
 export const steps = derived(
@@ -18,7 +18,7 @@ export const steps = derived(
       return [];
     }
 
-    return $selectedRecipe.steps.reduce((acc, step, index) => {
+    return $selectedRecipe.steps.reduce<BrewStep[]>((acc, step, index) => {
       const prevStep =
         index > 0 ? acc[index - 1] : { amountAfter: 0, durationAfter: 0 };
       const amount = (step.valuePercentOnStep / 100) * $settings.water;
@@ -28,15 +28,15 @@ export const steps = derived(
         amount,
         durationAfter: step.duration + prevStep.durationAfter,
         amountAfter: amount + prevStep.amountAfter,
-        message: formatMessage(step, $settings)
+        message: step.message.replace(AMOUNT_PLACEHOLDER, amount.toFixed(1)),
       });
 
       return acc;
     }, []);
-  }
+  },
 );
 
-export const activeStepIndex = writable(null);
+export const activeStepIndex = writable<number | null>(null);
 
 export const activeStep = derived(
   [steps, activeStepIndex],
@@ -46,10 +46,10 @@ export const activeStep = derived(
     }
 
     return $steps[$activeStepIndex] || null;
-  }
+  },
 );
 
-activeStepIndex.subscribe(async index => {
+activeStepIndex.subscribe(async (index) => {
   if (index == null) {
     return;
   }

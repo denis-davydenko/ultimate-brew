@@ -1,6 +1,25 @@
-<script>
+<script lang="ts">
   import { settings, selectedRecipeId } from './store';
   import { RECIPES } from './recipes';
+
+  // Keep partial input such as "" or "15." out of the numeric store.
+  let coffeeDraft: string | undefined;
+  let waterDraft: string | undefined;
+
+  function edit(
+    input: HTMLInputElement,
+    previous: string | number,
+    update: (value: number) => void,
+  ) {
+    const text = input.value;
+    const value = Number(text.replace(',', '.'));
+    if (!/^\d*([.,]\d*)?$/.test(text) || !Number.isFinite(value)) {
+      input.value = String(previous);
+      return input.value;
+    }
+    update(value);
+    return text;
+  }
 </script>
 
 <div class="settings">
@@ -22,10 +41,15 @@
         id="coffee"
         class="input settings-row__input"
         type="text"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        value={$settings.coffee}
-        oninput={(e) => settings.updateCoffee(e.target.value)}
+        inputmode="decimal"
+        value={coffeeDraft ?? $settings.coffee}
+        oninput={(e) =>
+          (coffeeDraft = edit(
+            e.currentTarget,
+            coffeeDraft ?? $settings.coffee,
+            settings.updateCoffee,
+          ))}
+        onblur={() => (coffeeDraft = undefined)}
       />
       <button
         class="button button--no-horizontal-padding settings-row__input"
@@ -49,10 +73,15 @@
         id="water"
         class="input settings-row__input"
         type="text"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        value={$settings.water}
-        oninput={(e) => settings.updateWater(e.target.value)}
+        inputmode="decimal"
+        value={waterDraft ?? $settings.water}
+        oninput={(e) =>
+          (waterDraft = edit(
+            e.currentTarget,
+            waterDraft ?? $settings.water,
+            settings.updateWater,
+          ))}
+        onblur={() => (waterDraft = undefined)}
       />
       <button
         class="button settings-row__input button--no-horizontal-padding"

@@ -1,4 +1,9 @@
-export const DEFAULT_SETTINGS = { coffee: 18, water: 305 };
+export interface Settings {
+  water: number;
+  coffee: number;
+}
+
+export const DEFAULT_SETTINGS: Settings = { coffee: 18, water: 305 };
 
 export const SETTINGS_KEY = 'settings';
 
