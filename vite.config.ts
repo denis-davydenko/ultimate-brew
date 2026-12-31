@@ -35,8 +35,8 @@ export default defineConfig({
         description: 'App for brewing V60 coffee',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#7f7571',
-        background_color: '#7f7571',
+        theme_color: '#796862',
+        background_color: '#796862',
         icons: [
           {
             src: '/assets/icons/icon-192x192.png',
