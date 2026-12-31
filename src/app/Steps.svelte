@@ -44,7 +44,7 @@
 
   .step__text {
     display: block;
-    padding: 0.4rem 0.8rem;
+    padding: 0.4rem 0.4rem;
     text-align: center;
     width: 100%;
     background: var(--accent);
@@ -65,7 +65,6 @@
   }
 
   .step--active .step__text {
-    font-weight: 500;
     background-image: linear-gradient(
       90deg,
       var(--main) var(--fill-edge),
