@@ -1,11 +1,17 @@
 const padWithZeroes = (number: number | string, count = 2) =>
   number.toString().padStart(count, '0');
 
-const secondsToMinutes = (seconds: number) => Math.floor(seconds / 60);
+export function getTimeParts(time: number) {
+  const totalSeconds = Math.round(time);
+
+  return {
+    minutes: Math.floor(totalSeconds / 60),
+    seconds: totalSeconds % 60,
+  };
+}
 
 export function formatTime(time: number) {
-  const minutes = secondsToMinutes(time);
-  const remainingSeconds = (time % 60).toFixed();
+  const { minutes, seconds } = getTimeParts(time);
 
-  return `${padWithZeroes(minutes)}:${padWithZeroes(remainingSeconds, 2)}`;
+  return `${padWithZeroes(minutes)}:${padWithZeroes(seconds, 2)}`;
 }

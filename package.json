@@ -32,6 +32,7 @@
     "not android > 0"
   ],
   "dependencies": {
+    "@number-flow/svelte": "^0.4.2",
     "howler": "^2.2.4"
   },
   "devDependencies": {
