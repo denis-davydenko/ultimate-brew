@@ -3,11 +3,6 @@
 V60 timer PWA. TypeScript, Svelte 5 stores, Vite, Workbox and Howler.
 Use pnpm 12 and Node >=22.22.1. Do not add code comments. Express intent through names and structure.
 
-## Implementation and review
-
-- In bb, follow global delegation rules. For approved plans, Codex owns decisions and acceptance. One DeepSeek OpenCode worker implements and verifies the change in the agreed worktree. Workers never delegate.
-- Return the base SHA, changed files, checks and results, evidence for the affected scenario and any gaps. The coordinator inspects the relevant artifact or diff. Repeat checks only for a specific risk or changed inputs.
-
 ## Invariants
 
 - Change settings or the selected recipe. Never mutate derived steps. New recipes need a unique ID, a coffee-to-water ratio and water percentages totaling 100. Update expected durations in e2e/brew.e2e.ts.
